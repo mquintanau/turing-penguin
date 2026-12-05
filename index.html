@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turing Penguin · Reaction–Diffusion texture</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.1/p5.min.js"></script>
+</head>
+<body>
+  <main id="stage"></main>
+
+  <header id="title">
+    <h1>Turing Penguin</h1>
+    <p>Gray–Scott reaction–diffusion texture · Phong shading</p>
+  </header>
+
+  <section id="texcard" aria-label="Reaction–diffusion texture">
+    <div class="row">
+      <span class="label">Texture</span>
+      <span id="fk" class="mono">f 0.0367 · k 0.0649</span>
+    </div>
+    <canvas id="preview" width="256" height="256" title="Drag to paint"></canvas>
+    <div class="row">
+      <span class="muted">Drag to paint</span>
+      <button id="save" type="button">Save PNG</button>
+    </div>
+  </section>
+
+  <p id="hint">Drag to orbit · Scroll to zoom · <kbd>Space</kbd> pause · <kbd>R</kbd> reseed</p>
+
+  <div id="leva-root"></div>
+
+  <script src="sketch.js"></script>
+  <script type="module" src="ui.js"></script>
+</body>
+</html>

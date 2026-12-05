@@ -1,0 +1,117 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  color: #e6ecf4;
+  font: 12px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 42%, #1a2740 0%, #0d1420 60%, #080c13 100%);
+}
+
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; touch-action: none; }
+
+/* ---------- title */
+#title {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  pointer-events: none;
+}
+#title h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+#title p { margin: 2px 0 0; color: #8d9bb0; }
+
+/* ---------- texture card (matches the Leva panel surface) */
+#texcard {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  width: 212px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #111925;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+#texcard .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#texcard .label { color: #9aa8bb; font-weight: 600; }
+.mono {
+  font: 10.5px ui-monospace, "SF Mono", Menlo, monospace;
+  color: #9aa8bb;
+  font-variant-numeric: tabular-nums;
+}
+.muted { color: #56657a; white-space: nowrap; }
+#fk { white-space: nowrap; }
+
+#preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 8px 0;
+  border-radius: 6px;
+  background: #000;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+button {
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #1b2534;
+  color: #e6ecf4;
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 120ms ease-out;
+}
+@media (hover: hover) {
+  button:hover { background: #253247; }
+}
+button:active { transform: scale(0.97); }
+button:focus-visible { outline: 2px solid #5b9bff; outline-offset: 2px; }
+
+/* ---------- hint: fades out after the first orbit */
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  margin: 0;
+  transform: translateX(-50%);
+  color: #6b7a8f;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 400ms ease-out;
+}
+body.touched #hint { opacity: 0; }
+kbd {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #1b2534;
+  color: #9aa8bb;
+  font: 10.5px ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@media (max-width: 760px) {
+  #hint { display: none; }
+  #texcard { width: 140px; }
+  #title p { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button, #hint { transition: none; }
+}
